@@ -33,7 +33,12 @@ if not public_ssh_key or public_ssh_key.strip() == "":
     exit(1)
 
 # Availability Domains to cycle through
-ads = ["uufj:PHX-AD-1", "uufj:PHX-AD-2", "uufj:PHX-AD-3"]
+# Fetch availability domains dynamically for the configured region/tenancy
+identity_client = oci.identity.IdentityClient(config)
+ads = [ad.name for ad in identity_client.list_availability_domains(compartment_id).data]
+if not ads:
+    print("CRITICAL ERROR: No availability domains found for this tenancy/region!")
+    exit(1)
 
 total_attempts = 60 
 
