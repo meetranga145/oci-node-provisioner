@@ -4,6 +4,11 @@ on:
     - cron: '*/5 * * * *'  # Runs every 5 minutes automatically
   workflow_dispatch:       # Allows manual execution triggers
 
+# Only one provisioning loop runs at a time; the latest scheduled run waits and starts next.
+concurrency:
+  group: oci-provisioner
+  cancel-in-progress: false
+
 jobs:
   attempt-build:
     runs-on: ubuntu-latest
